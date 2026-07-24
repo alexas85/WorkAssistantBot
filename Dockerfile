@@ -10,6 +10,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Копируем весь код проекта
 COPY . .
+# После COPY . .
+RUN ls -R /app
 
 # Команда запуска
 CMD ["python", "main.py"]
