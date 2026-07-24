@@ -1,17 +1,22 @@
-FROM python:3.11-slim
+FROM python:3.10-slim
 
 WORKDIR /app
 
-# Копируем requirements.txt сначала (чтобы кэшировать слой зависимостей)
+# Копируем зависимости и ставим их
 COPY requirements.txt .
-
-# Устанавливаем зависимости
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Копируем весь код проекта
+# Копируем весь проект
 COPY . .
-# После COPY . .
-RUN ls -R /app
 
-# Команда запуска
+# --- ДИАГНОСТИКА: УДАЛИТЬ ПОСЛЕ ИСПРАВЛЕНИЯ ---
+# 1. Смотрим, есть ли папка handlers и что в ней
+RUN ls -la /app/handlers/
+# 2. Смотрим содержимое файла objects_menu.py
+RUN cat /app/handlers/objects_menu.py
+# 3. (Опционально) Смотрим структуру всего проекта
+# RUN ls -R /app
+# ----------------------------------------------
+
 CMD ["python", "main.py"]
+
