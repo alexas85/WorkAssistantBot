@@ -1,4 +1,4 @@
-BOT_TOKEN_ENV_KEY = "BOT_TOKEN"
+BOT_TOKEN_ENV_KEY = "8695094986:AAGqhWY9_BVrZSWFZhUTjveVpNt4NaY_afI"
 
 DATA_FILE = "data/objects.json"
 REPORT_FILE = "data/report.txt"
